@@ -55,10 +55,63 @@ jballanc 1341 days ago [-]
 
 dschiptsov 1341 days ago [-]
 
-这个在很久之前就解决了，不用采取任何极端方式。简而言之，一门语言应该是大本分函数式的，意味着当你需要覆盖一个值，你就直接这么做。在一些很好的研究的语言，例如在Schema里你有set!在CLs，你有setf。
+这个在很久之前就解决了，不用采取任何极端方式。简而言之，一门语言应该是大部分函数式的，意味着当你需要覆盖一个值，你就直接这么做。在一些很好的研究的语言，例如在Schema里你有set!在CLs，你有setf。
 
 所有的monadic的东西（记住，monad不过是一种ADT，也就是abstract data type）已经是一种极端了，因为人们必须将代码组织成一种特定的方式。然而，人们也能用Scheme写monads，他们没有什么特别特殊的。
 
-> quchen 1341 days ago [-]
+> quchen 1342 days ago [-]
 > 
-> 因为缺少类型系统，你不能在Scheme里有monads。你只能有monads的实例，
+> 因为缺少类型系统，你不能在Scheme里有monads。你只能有monads的实例，但是用monad这种概念的要点在于在它之上进行抽象，为了得到可以和任何实例很好地一起工作的函数。
+> > tree_of_item 1341 days ago [-]
+> > 
+> > 适用于任何monad的在Scheme里的函数可以作为一个另外的参数，接受monad操作。Macro可以隐藏这些，就像
+> > 
+> > ```lisp
+> >     (with-monad m
+       (monad-operation data))
+
+> > ```
+> > 可以参考https://github.com/clojure/algo.monads ，是Clojure里的对此的一个实现
+> > 
+> > dragonwriter 1341 days ago [-]
+> > 
+> > “因为缺少类型系统，你不能在Scheme里有monads。”
+> > 
+> > 在几乎任何语言，你都可以有monads。缺乏静态类型意味着你没法保证他们的类型安全，但是monads在那方面和别的东西并没有什么不一样。
+> > 
+> > > tree_of_item 1341 days ago [-]
+> > > 
+> > > "> How does not having static typing prevent you from abstracting over monads?"
+> > > 
+> > > 他们可能讨论的是。。。。。
+> > > >
+> > > > dragonwriter 1341 days ago [-]
+> > > > 
+> > > > 是的（妈蛋，甚至对于很多支持monads的静态语言都是对的；Haskell的特性在于他的比大多数好的类型腿短，并不是仅仅有静态类型）。。。
+
+> > PuercoPop 1341 days ago [-]
+> > 
+> > http://www.pvk.ca/Blog/2013/09/19/all-you-need-is-call-slash-cc/
+> > 再想想吧，Paul Khoung带你用call/cc来实现一些monads。
+> > 
+> > dschiptsov 1342 days ago [-]
+> > 
+> > http://karma-engineering.com/lab/wiki/Tutorial10
+> > > fzltrp 1341 days ago [-]
+> > > 
+> > > 真诚地想知道：这个提供类型安全么？
+> > > > quchen 1341 days ago [-]
+> > > > 
+> > > > 不，那将很快乐地执行“`(sequence_ ((display 'a) nothing))`”
+> > > > 
+
+eonil 1342 days ago [-]
+
+作者应该提到Smalltalk（当他提到纯OOP时）。没提到这个说明作者并没有真正地研究过纯OOP。作者不过提了一些OO风格的语言。我实在不知道为什么作者有资格可以争论纯OOP（with Python）（更像过程式的），或者Scalar（更像函数式）。
+而且在文中，作者多次提到“大多OO语言”，这和主题并不联系-极端，纯OO语言。
+提到Haskell是十分值得同意的，但是这些缺点已经在Haskell网站上发表了，这种事为什么Haskell支持不纯的操作。
+我不理解为什么一个PHD可以写出这么弱的文章。
+
+tikhonj 1342 days ago [-]
+
+这是糟糕的。。。
