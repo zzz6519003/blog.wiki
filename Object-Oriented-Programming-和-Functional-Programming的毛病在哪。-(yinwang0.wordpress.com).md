@@ -68,8 +68,8 @@ dschiptsov 1341 days ago [-]
 > > 
 > > ```lisp
 > >     (with-monad m
-       (monad-operation data))
-
+> >       (monad-operation data))
+> >
 > > ```
 > > 可以参考https://github.com/clojure/algo.monads ，是Clojure里的对此的一个实现
 > > 
