@@ -100,15 +100,34 @@ Ingon 1341 days ago [+4]
 jballanc 1341 days ago [-]
 
 从一个数学的/理论的角度来看这篇文章，他是很有趣的，但是我认为他失去了更大的编程范式的观点（misses the larger point of programming language paradigms）。是的，PL研究者创造这些语言是有原因的，比如 object oriented, functional, procedural, imperative, declarative, logical等等，但是这些原因算是比较少的，如果有的话，可能就会是程序员选择这些语言的理由。
+
+Ultimately, the main purpose of a programming language is to convey intent to other programmers. If calling an object a function just because it has a `__call__` method makes it easier to convey intent, then it doesn't really matter that the object is not really a function. Personally, I'd be interested in any research into the ability to convey intent using these different paradigms.
+
+
 > rybosome 1341 days ago [-]
 > 
 > 关于自然语言，我同意一句类似你上述的话，“The main purpose of a ... language is to convey intent to other(s)”。（不好意思我砍了一些，我保证我会给你个结论=)）
+> 
+> I'm not sure I'd agree with respect to programming languages, however. These are artificial languages designed to convey a limited set of ideas, with varying degrees of abstractions over various concepts in electrical engineering and mathematics. Given this, the purpose of a programming language isn't just to communicate with others, it's also to shape how you approach problems.
+> Anecdotally, learning the strict functional programming paradigm is what allowed me to pass an extremely difficult technical interview recently. The emphasis on dataflow and "do what I mean, not what I say" truly changed how I thought and approached problems. Previously, my years of experience in imperative languages lead me down a road that was a bit too missing-the-forest-for-the-trees when it came time to solve a difficult, interview-style algorithmic question.
+
 
 dschiptsov 1341 days ago [-]
 
 这个在很久之前就解决了，不用采取任何极端方式。简而言之，一门语言应该是大部分函数式的，意味着当你需要覆盖一个值，你就直接这么做。在一些很好的研究的语言，例如在Schema里你有set!在CLs，你有setf。
 
 所有的monadic的东西（记住，monad不过是一种ADT，也就是abstract data type）已经是一种极端了，因为人们必须将代码组织成一种特定的方式。然而，人们也能用Scheme写monads，他们没有什么特别特殊的。
+
+I think that monad madness it is of the same nature as over-engineering madness that plagues OOP - wasting of time and effort on construction of vast, meaningless class hierarchies.
+
+On the other hand, to find a balance is the most difficult task. Scala, it seems, is close enough, but the ugliness of static typing - parametrized types polymorphism is still here. On the other hand, it avoids mutation whenever possible, uses persistent data structures and first class functions, which results in a much more reasonable and predictable, and, as a consequence, reusable and manageable code (modularity with almost no side-effects).
+
+Yet another point is that there are literally tens of implementations of OOP features for CLs and even Schemes, which might suggest to you that OOP is just a set of conventions and rules - how to reference and dispatch methods - nothing but pointers and procedures, which are the most fundamental abstractions in CS.
+
+The big ideas from Lisps, like everything is a reference, values have type (tags) not variables (you don't need Nothing to be a subclass of everything,) together with first-class functions without side-effects is that good-enough set of features for a programming language.
+
+The point is that so-called "best of the both words" was discovered long ago in classic Lisps and it could be loosely called a mostly-functional language.
+
 
 > quchen 1342 days ago [-]
 > 
