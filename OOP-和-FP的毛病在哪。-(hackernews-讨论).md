@@ -74,7 +74,7 @@ Ingon 1341 days ago [+4]
 这篇文章看上去基本上是一次对函数式编程的攻击。如果你很关注Haskell，我认为创造它的家伙们很理解这个世界实际上充满了副作用。But the thing is that if they push the "pure" ideology to its limits they will uncover a number of useful things along the way. And that is the whole reason to stick to it. Maybe you don't find the usefulness of monads, but that doesn't mean that there is no value of composing part of you programs in this way. Otherwise you are stuck to the same old ways of doing things.
 
 
-所以跟pure做朋友多我们有好处，但是这不意味着我们就应该坚持某事物紧紧因为如此。不信的是在编程领域里大多数这样的问题的答案都是：”看情况“。
+所以跟pure做朋友多我们有好处，但是这不意味着我们就应该坚持某事物紧紧因为如此。不幸的是在编程领域里大多数这样的问题的答案都是：”看情况“。
 
 > 	mercurial 1341 days ago [-]
 > 
@@ -240,13 +240,13 @@ All languages abstract the silicon away, and it's not only good that they do, it
 > 
 > There are a lot of things wrong with Java, of course, which does not mean that they are also issue of object-oriented programming. Inheritance (sorry...) doesn't work both ways: the fact that a Lexus is prohibitively expensive doesn't mean moving vehicles are prohibitively expensive.
 > But isn't the main point of the article that OOP just doesn't always fit the problem domain, that sometimes you want to model something in a way where forcing it into objects (nouns and verbs) only adds complexity without benefits?
-> I don't think the article condemns OOP in any way except when it becomes a religious dogma that everything needs to be an object, as it is in Java. I've written many different types of programs in various languages, and I can only agree that sometimes, OOP simply isn't what you are looking for. Think about streaming data processing for example, or something reactive like a network service. Surely some parts of the outside interface or the 'glue' between the outside interface and the actual number crunching or request processing can be modeled using OOP, but at the core, there's all kinds of processing on blocks of data or asynchronous IO going on that doesn't need objects and methods, and doesn't add to code clarity or stability in anyway (on the contrary even).
+> 我不认为这篇文章在任何方面上黑了OOP，除了当那变成了一种教条，就是任何东西都必须是一个对象，在Java里就是这样 I've written many different types of programs in various languages, and I can only agree that sometimes, OOP simply isn't what you are looking for. Think about streaming data processing for example, or something reactive like a network service. Surely some parts of the outside interface or the 'glue' between the outside interface and the actual number crunching or request processing can be modeled using OOP, but at the core, there's all kinds of processing on blocks of data or asynchronous IO going on that doesn't need objects and methods, and doesn't add to code clarity or stability in anyway (on the contrary even).
 > 
 > The article basically perfectly describes why I very much prefer programming in Python or C++/Objective-C over Java: they allow me to mix and match different programming paradigms for different problems.
 > 
 > > chriswarbo 1342 days ago [-]
 > > 
-> > "I don't think the article condemns OOP in any way except when it becomes a religious dogma that everything needs to be an object, as it is in Java."
+> > "我不认为这篇文章在任何方面上黑了OOP，除了当那变成了一种教条，就是任何东西都必须是一个对象，在Java里就是这样"
 > > 
 > > 但是java没有把所有东西变成对象。最明显的是原始类型不是对象（int, bool, float, etc）而且java有硬连接的控制结构（for, while, if, try, etc.），这不是OO（跟Smalltalk相比，例如；"ifTrue"是逻辑对象的一个方法，each是集合对象的方法times是数字对象的方法）。他的类和方法也不是对象，就像他们在Smalltalk，Python等等。
 > > 
